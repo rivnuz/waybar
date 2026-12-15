@@ -1,3 +1,5 @@
+//signals: 9 = pacupcl, 8 = ddc, 7 = IP, 6 = pvpn
+
 {
   "layer": "bottom",
   "position": "top",
@@ -13,7 +15,12 @@
 
   "group/sysutils": {
     "orientation": "horizontal",
-    "modules": ["power-profiles-daemon", "custom/pacupcl", "custom/IP"],
+    "modules": [
+      "power-profiles-daemon",
+      "custom/pacupcl",
+      "custom/IP",
+      "custom/pvpn",
+    ],
   },
 
   "group/sysinfo": {
@@ -42,7 +49,7 @@
     "interval": 1800,
     "signal": 9,
     "on-click": "kitty -o confirm_os_window_close=0 --hold -e $HOME/.config/waybar/scripts/upcl.sh upncl",
-    "on-click-right": "pkill -SIGRTMIN+9 waybar",
+    "on-click-right": "pkill -RTMIN+9 waybar",
   },
 
   "hyprland/workspaces": {
@@ -101,8 +108,11 @@
   "custom/IP": {
     "tooltip-format": "<span color='#a6da95'>󰲐</span> <span color='#b4befe' size='9984'>{}</span>",
     "format": "󰩠",
+    "signal": 7,
     "exec": "$HOME/.config/waybar/scripts/get_ip.sh pl",
     "interval": 300,
+    "on-click": "pkill -RTMIN+7 waybar",
+    "on-click-right": "brave-origin --app=https://ifconfig.me/",
   },
 
   "custom/ddc": {
@@ -114,7 +124,7 @@
     "format": "{icon}",
     "format-icons": ["󰃜", "󰃝", "󰃞", "󰃟", "󰃠", null, null, null, null],
     "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e $HOME/.config/waybar/scripts/setbrightEX.sh",
-    "on-click-right": "pkill -SIGRTMIN+8 waybar",
+    "on-click-right": "pkill -RTMIN+8 waybar",
   },
 
   "pulseaudio": {
@@ -142,7 +152,7 @@
     "format-linked": "",
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
     "signal-threshold-icons": true,
-    "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e impala",
+    "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e wlctl",
   },
 
   "power-profiles-daemon": {
@@ -225,5 +235,15 @@
     "format": "󰈐 <span color='#b4befe' size='9984'>{}</span><span color='#b4befe' size='9984'><small>rpm</small></span>",
     "exec": "awk '/speed:/ {print $2}' /proc/acpi/ibm/fan",
     "interval": 2,
+  },
+
+  "custom/pvpn": {
+    "tooltip-format": "<span color='#89b4fa' size='14pt'>󰖂 <span color='#b4befe' size='9984'>{}</span></span>",
+    "format": "󰖂",
+    "exec": "$HOME/.config/waybar/scripts/pvpn.sh status",
+    "interval": "once",
+    "on-click": "$HOME/.config/waybar/scripts/pvpn.sh power",
+    "on-click-right": "pkill -RTMIN+6",
+    "signal": 6,
   },
 }

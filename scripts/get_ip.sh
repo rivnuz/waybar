@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 pIP() {
-    ipp=$(curl -s ifconfig.me)
+    ipp=$(curl -s -4 ifconfig.me)
     if [[ -n "$ipp" ]]; then
         echo "$ipp"
     else
-        echo "󰟢 ƥ"
+        echo "󰟢 null"
     fi
 }
 
@@ -14,7 +14,7 @@ lIP() {
     if [[ -n "$ipl" ]]; then
         echo "$ipl"
     else
-        echo "󰟢 ƪ"
+        echo "󰟢 null"
     fi
 }
 

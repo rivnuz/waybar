@@ -17,7 +17,7 @@ sbright() {
     cmdstatus=$?
 
     exec 9>&-
-    pkill -SIGRTMIN+8 waybar
+    pkill -RTMIN+8 waybar
 
     if ((cmdstatus == 0)); then
         printf "${green} Brightness set ${blue} ${red}%i${blue}%%\n" $1

@@ -7,7 +7,7 @@ trap 'exit' INT TERM
 cat >"$config_file" <<EOF
 [general]
 framerate = 30
-bars = 24 
+bars = 20 
 
 [output]
 method = raw
